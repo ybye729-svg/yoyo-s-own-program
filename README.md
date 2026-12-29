@@ -26,3 +26,7 @@ python3 server.py
 ## 部署
 
 纯静态站点，可直接部署到 GitHub Pages、Vercel、Netlify 等静态托管服务。
+
+## 在线预览
+
+GitHub Pages：https://ybye729-svg.github.io/yoyo-s-own-program/
