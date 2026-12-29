@@ -103,7 +103,7 @@
 
   function attach(anchor) {
     if (!anchor || anchor.querySelector('.wc3-sticker')) return;
-    var firstImg = anchor.querySelector('img[src*="work-case3-issuance"], .framer-1k2u887, .framer-1vpcge0');
+    var firstImg = anchor.querySelector('img[src*="work-case3-overview"], .framer-upl4wc, .framer-1fp46i5');
     var sticker = makeSticker();
     sticker.addEventListener('click', function (e) {
       e.stopPropagation();
@@ -117,14 +117,14 @@
     if (!firstImg) return;
     var ar = anchor.getBoundingClientRect();
     var ir = firstImg.getBoundingClientRect();
-    var offsetTop = ir.top - ar.top - 112;
+    var offsetTop = ir.top - ar.top - 120;
     var offsetLeft = Math.max(12, ir.left - ar.left + 16);
     sticker.style.top = Math.round(offsetTop) + 'px';
     sticker.style.left = Math.round(offsetLeft) + 'px';
   }
 
   function sync() {
-    var anchors = document.querySelectorAll('.framer-1ibwh60, .framer-1olv8n1');
+    var anchors = document.querySelectorAll('.framer-14bm7wi, .framer-oqbrnt');
     for (var i = 0; i < anchors.length; i++) {
       attach(anchors[i]);
     }
@@ -132,7 +132,7 @@
     for (var j = 0; j < stickers.length; j++) {
       var parent = stickers[j].parentElement;
       if (parent) {
-        var img = parent.querySelector('img[src*="work-case3-issuance"], .framer-1k2u887, .framer-1vpcge0');
+        var img = parent.querySelector('img[src*="work-case3-overview"], .framer-upl4wc, .framer-1fp46i5');
         positionSticker(parent, stickers[j], img);
       }
     }
