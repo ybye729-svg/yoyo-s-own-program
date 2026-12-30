@@ -103,9 +103,25 @@
     }
   }
 
+  function insertDivider() {
+    var poster = document.querySelector('.framer-19wjj3b');
+    if (!poster || !poster.parentElement) return;
+    if (poster.parentElement.querySelector('.wc3-flower-divider')) return;
+    var prev = poster.previousElementSibling;
+    if (!prev || !prev.querySelector('img[src*="work-case3-miniprogram-strip"]')) return;
+    var divider = document.createElement('div');
+    divider.className = 'wc3-flower-divider';
+    divider.setAttribute('aria-hidden', 'true');
+    poster.parentElement.insertBefore(divider, poster);
+  }
+
   function init() {
     attach();
-    setInterval(attach, 500);
+    insertDivider();
+    setInterval(function () {
+      attach();
+      insertDivider();
+    }, 500);
   }
 
   if (document.readyState === 'loading') {
