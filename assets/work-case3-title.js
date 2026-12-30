@@ -8,23 +8,26 @@
 
   var overlay = null;
 
-  function onContainerScroll(e) {
-    var t = e.target;
-    if (t && t.closest && t.closest('.wc3-paper')) return;
-    closeNote();
+  function onEsc(e) {
+    if (e.key === 'Escape') closeNote();
   }
 
   function closeNote() {
     if (overlay) {
       overlay.remove();
       overlay = null;
-      window.removeEventListener('scroll', onContainerScroll, true);
       document.removeEventListener('keydown', onEsc);
+    }
+    var stickers = document.querySelectorAll('.wc3-sticker.wc3-on-note');
+    for (var i = 0; i < stickers.length; i++) {
+      stickers[i].classList.remove('wc3-on-note');
     }
   }
 
-  function openNote(anchorSticker) {
+  function openNote(sticker) {
     closeNote();
+    var card = sticker.closest('.framer-14bm7wi, .framer-oqbrnt') || document.body;
+
     var wrap = document.createElement('div');
     wrap.className = 'wc3-overlay';
 
@@ -52,21 +55,10 @@
     paper.appendChild(heading);
     paper.appendChild(body);
     wrap.appendChild(paper);
-    document.body.appendChild(wrap);
+    card.appendChild(wrap);
+    overlay = wrap;
 
-    var r = anchorSticker.getBoundingClientRect();
-    var vw = window.innerWidth;
-    var vh = window.innerHeight;
-    var pw = Math.min(435, vw - 32);
-    var ph = Math.min(560, vh - 32);
-    var left = r.right + 20;
-    if (left + pw > vw - 16) left = r.left;
-    if (left + pw > vw - 16) left = Math.max(16, (vw - pw) / 2);
-    var top = Math.max(16, Math.min(r.top - 16, vh - ph - 16));
-    paper.style.left = Math.round(left) + 'px';
-    paper.style.top = Math.round(top) + 'px';
-    paper.style.width = pw + 'px';
-    paper.style.height = ph + 'px';
+    sticker.classList.add('wc3-on-note');
 
     wrap.addEventListener('click', closeNote);
     close.addEventListener('click', function (e) {
@@ -75,11 +67,6 @@
     });
     paper.addEventListener('click', function (e) { e.stopPropagation(); });
     document.addEventListener('keydown', onEsc);
-    window.addEventListener('scroll', onContainerScroll, true);
-  }
-
-  function onEsc(e) {
-    if (e.key === 'Escape') closeNote();
   }
 
   function makeSticker() {
@@ -98,54 +85,27 @@
 
     btn.appendChild(title);
     btn.appendChild(sub);
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      openNote(btn);
+    });
     return btn;
   }
 
-  function attach(anchor) {
-    if (!anchor || anchor.querySelector('.wc3-sticker')) return;
-    var firstImg = anchor.querySelector('img[src*="work-case3-overview"], .framer-upl4wc, .framer-1fp46i5');
-    var sticker = makeSticker();
-    sticker.addEventListener('click', function (e) {
-      e.stopPropagation();
-      openNote(sticker);
-    });
-    anchor.appendChild(sticker);
-    positionSticker(anchor, sticker, firstImg);
-  }
-
-  function positionSticker(anchor, sticker, firstImg) {
-    if (!firstImg) return;
-    var ar = anchor.getBoundingClientRect();
-    var ir = firstImg.getBoundingClientRect();
-    var offsetTop = ir.top - ar.top - 120;
-    var offsetLeft = Math.max(12, ir.left - ar.left + 16);
-    sticker.style.top = Math.round(offsetTop) + 'px';
-    sticker.style.left = Math.round(offsetLeft) + 'px';
-  }
-
-  function sync() {
-    var anchors = document.querySelectorAll('.framer-14bm7wi, .framer-oqbrnt');
-    for (var i = 0; i < anchors.length; i++) {
-      attach(anchors[i]);
-    }
-    var stickers = document.querySelectorAll('.wc3-sticker');
-    for (var j = 0; j < stickers.length; j++) {
-      var parent = stickers[j].parentElement;
-      if (parent) {
-        var img = parent.querySelector('img[src*="work-case3-overview"], .framer-upl4wc, .framer-1fp46i5');
-        positionSticker(parent, stickers[j], img);
-      }
+  function attach() {
+    var cards = document.querySelectorAll('.framer-14bm7wi, .framer-oqbrnt');
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      if (card.querySelector('.wc3-sticker')) continue;
+      var imgWrap = card.querySelector('.framer-upl4wc, .framer-1fp46i5');
+      if (!imgWrap) continue;
+      card.appendChild(makeSticker());
     }
   }
 
   function init() {
-    sync();
-    window.addEventListener('resize', sync);
-    window.addEventListener('scroll', sync, true);
-    var t = setInterval(function () {
-      sync();
-    }, 1200);
-    window.addEventListener('beforeunload', function () { clearInterval(t); });
+    attach();
+    setInterval(attach, 500);
   }
 
   if (document.readyState === 'loading') {
