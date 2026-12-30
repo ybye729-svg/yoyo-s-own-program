@@ -207,10 +207,14 @@ html.cyan-prepaint-loader.cyan-prepaint-leaving::after{opacity:0;transform:trans
 		.wc3-paper-body{font-size:18px;font-weight:500;line-height:1.65;color:#38322c;white-space:pre-wrap}
 		.wc3-close{position:absolute;right:14px;top:12px;width:31px;height:31px;cursor:pointer;opacity:.9}
 		.wc3-close:hover{opacity:1}
-		.wc3-flower-divider{display:none}
+		.wc3-flower-divider,.wc3-flower-divider-v{display:none}
 		@media (max-width:1199px){
-			/* 案例三小程序拼图与下一张图之间：增加高度并插入小碎花分割线 */
-			.wc3-flower-divider{display:block;flex:none;width:100%;height:294px;background:url("assets/work-flower-divider.png") center/100% 100% no-repeat;pointer-events:none}
+			/* 纵向排版：小碎花横着排成一条线 */
+			.wc3-flower-divider{display:block;flex:none;width:100%;height:80px;background:url("assets/work-flower-divider-h.png") center/100% 100% no-repeat;pointer-events:none}
+		}
+		@media (min-width:1200px){
+			/* 横向排版：小碎花竖着排成一条线 */
+			.wc3-flower-divider-v{display:block;flex:none;width:80px;height:880px;background:url("assets/work-flower-divider-v.png") center/100% 100% no-repeat;pointer-events:none}
 		}
 		@media (max-width:768px){
 			.wc3-sticker{top:310px;left:8px}

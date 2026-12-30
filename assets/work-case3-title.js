@@ -104,15 +104,21 @@
   }
 
   function insertDivider() {
-    var poster = document.querySelector('.framer-19wjj3b');
-    if (!poster || !poster.parentElement) return;
-    if (poster.parentElement.querySelector('.wc3-flower-divider')) return;
-    var prev = poster.previousElementSibling;
-    if (!prev || !prev.querySelector('img[src*="work-case3-miniprogram-strip"]')) return;
-    var divider = document.createElement('div');
-    divider.className = 'wc3-flower-divider';
-    divider.setAttribute('aria-hidden', 'true');
-    poster.parentElement.insertBefore(divider, poster);
+    var pairs = [
+      ['.framer-19wjj3b', 'wc3-flower-divider'],
+      ['.framer-flcycy', 'wc3-flower-divider-v']
+    ];
+    for (var i = 0; i < pairs.length; i++) {
+      var anchor = document.querySelector(pairs[i][0]);
+      if (!anchor || !anchor.parentElement) continue;
+      if (anchor.parentElement.querySelector('.' + pairs[i][1])) continue;
+      var prev = anchor.previousElementSibling;
+      if (!prev || !prev.querySelector('img[src*="work-case3-miniprogram-strip"]')) continue;
+      var divider = document.createElement('div');
+      divider.className = pairs[i][1];
+      divider.setAttribute('aria-hidden', 'true');
+      anchor.parentElement.insertBefore(divider, anchor);
+    }
   }
 
   function init() {
