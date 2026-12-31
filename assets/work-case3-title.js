@@ -21,6 +21,30 @@
     var stickers = document.querySelectorAll('.wc3-sticker.wc3-on-note');
     for (var i = 0; i < stickers.length; i++) {
       stickers[i].classList.remove('wc3-on-note');
+      positionSticker(stickers[i]);
+    }
+  }
+
+  function positionSticker(btn) {
+    if (!btn) return;
+    var card = btn.parentElement;
+    if (!card) return;
+    if (window.matchMedia('(max-width: 1199px)').matches) {
+      // 纵向排版：贴纸进入文档流，放在概览图（贴现询价/银行报价）上方
+      btn.classList.add('wc3-flow');
+      btn.style.top = '';
+      btn.style.left = '';
+      if (card.firstElementChild !== btn) {
+        card.insertBefore(btn, card.firstElementChild);
+      }
+    } else {
+      // 横向排版：保持原有的绝对定位
+      btn.classList.remove('wc3-flow');
+      btn.style.top = '';
+      btn.style.left = '';
+      if (card.lastElementChild !== btn) {
+        card.appendChild(btn);
+      }
     }
   }
 
@@ -59,6 +83,8 @@
     overlay = wrap;
 
     sticker.classList.add('wc3-on-note');
+    sticker.style.top = '';
+    sticker.style.left = '';
 
     wrap.addEventListener('click', closeNote);
     close.addEventListener('click', function (e) {
@@ -96,10 +122,16 @@
     var cards = document.querySelectorAll('.framer-14bm7wi, .framer-oqbrnt');
     for (var i = 0; i < cards.length; i++) {
       var card = cards[i];
-      if (card.querySelector('.wc3-sticker')) continue;
+      var existing = card.querySelector('.wc3-sticker');
+      if (existing) {
+        positionSticker(existing);
+        continue;
+      }
       var imgWrap = card.querySelector('.framer-upl4wc, .framer-1fp46i5');
       if (!imgWrap) continue;
-      card.appendChild(makeSticker());
+      var btn = makeSticker();
+      card.appendChild(btn);
+      positionSticker(btn);
     }
   }
 
